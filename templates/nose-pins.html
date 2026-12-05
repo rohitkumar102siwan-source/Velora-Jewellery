@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velora Jewellery | Nose Pins Collection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #080808;
+            color: #fff;
+        }
+
+        /* HEADER */
+
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+            background: radial-gradient(circle at center, #29200e, #0b0b0b 70%);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 7px;
+            color: #d4af37;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(212,175,55,0.25);
+        }
+
+        header p {
+            margin-top: 5px;
+            color: #c9b477;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 18px 20px;
+            background: rgba(12,12,12,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212,175,55,0.18);
+        }
+
+        nav a {
+            color: #eee;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* COLLECTION */
+
+        .collection {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 30px;
+        }
+
+        .collection-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .small-title {
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .collection-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 4px;
+            color: #f3d889;
+            font-weight: 600;
+        }
+
+        .collection-header p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 2px;
+            background: #d4af37;
+            margin: 22px auto 0;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(145deg, #191919, #101010);
+            border: 1px solid rgba(212,175,55,0.18);
+            border-radius: 12px;
+            padding: 12px 12px 22px;
+            transition: 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 12px 35px rgba(212,175,55,0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin-top: 17px;
+            color: #f4e5bd;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 19px;
+            font-weight: 600;
+            margin: 9px 0 16px;
+        }
+
+        /* BUY BUTTON */
+
+        .buy-btn {
+            width: 90%;
+            padding: 11px 15px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #d4af37, #f3df9b);
+            color: #111;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: transparent;
+            color: #d4af37;
+            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+        }
+
+        /* BACK BUTTON */
+
+        .back-home {
+            display: table;
+            margin: 60px auto 10px;
+            padding: 13px 25px;
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid rgba(212,175,55,0.5);
+            border-radius: 5px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: #050505;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            color: #888;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+
+            .collection-header h2 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            header h1 {
+                font-size: 35px;
+                letter-spacing: 4px;
+            }
+
+            nav {
+                gap: 17px;
+                padding: 15px 8px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .collection {
+                padding: 45px 14px;
+            }
+
+            .product-grid {
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 165px;
+            }
+
+            .product-card h3 {
+                font-size: 19px;
+            }
+
+            .buy-btn {
+                font-size: 10px;
+                padding: 10px 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Velora Jewellery</h1>
+        <p>New Style • New Design</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+
+    <!-- NOSE PINS COLLECTION -->
+
+    <main class="collection">
+
+        <div class="collection-header">
+
+            <div class="small-title">
+                Elegance • Beauty • Luxury
+            </div>
+
+            <h2>NOSE PINS COLLECTION</h2>
+
+            <p>
+                Discover our beautiful and elegant collection of nose pins.
+            </p>
+
+            <div class="gold-line"></div>
+
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+
+        <div class="product-grid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.viranijewelers.com/cdn/shop/products/22k-nose-pin-BGP6099-0.2-gm-No-Stone-9.jpg?v=1638944823" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹100</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw02defc3d/images/hi-res/513515OQBAHA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹120</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwcfbf242b/images/hi-res/51D4I1OHBAPA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹150</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://goldpalace.com/cdn/shop/files/NOGLY00067_2_6f459841-a5bb-4bb0-91c8-34ee39ef52cd.jpg?v=1762940856" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹180</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://mcprod.aarong.com/media/catalog/product/0/0/0000008491439_1.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹200</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i0.wp.com/www.satvagold.com/admin/uploads/2024/08/02/20240802123114940206130.jpg?w=1100" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹220</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 7 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.etsystatic.com/30596807/r/il/687b60/7605428499/il_1080xN.7605428499_eh72.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹250</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 8 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.viranijewelers.com/cdn/shop/products/22k-nose-pin-BGP6099-0.2-gm-No-Stone-9.jpg?v=1638944823" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹280</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 9 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwcfbf242b/images/hi-res/51D4I1OHBAPA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹300</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 10 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw02defc3d/images/hi-res/513515OQBAHA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹320</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 11 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://goldpalace.com/cdn/shop/files/NOGLY00067_2_6f459841-a5bb-4bb0-91c8-34ee39ef52cd.jpg?v=1762940856" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹350</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 12 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://mcprod.aarong.com/media/catalog/product/0/0/0000008491439_1.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹380</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 13 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i0.wp.com/www.satvagold.com/admin/uploads/2024/08/02/20240802123114940206130.jpg?w=1100" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹400</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 14 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.etsystatic.com/30596807/r/il/687b60/7605428499/il_1080xN.7605428499_eh72.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹420</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 15 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.viranijewelers.com/cdn/shop/products/22k-nose-pin-BGP6099-0.2-gm-No-Stone-9.jpg?v=1638944823" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹450</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 16 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwcfbf242b/images/hi-res/51D4I1OHBAPA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹480</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 17 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw02defc3d/images/hi-res/513515OQBAHA00_1.jpg?sh=640&sw=640" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹500</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 18 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://goldpalace.com/cdn/shop/files/NOGLY00067_2_6f459841-a5bb-4bb0-91c8-34ee39ef52cd.jpg?v=1762940856" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹520</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 19 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://mcprod.aarong.com/media/catalog/product/0/0/0000008491439_1.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹550</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 20 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i0.wp.com/www.satvagold.com/admin/uploads/2024/08/02/20240802123114940206130.jpg?w=1100" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹580</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+            <!-- PRODUCT 21 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.etsystatic.com/30596807/r/il/687b60/7605428499/il_1080xN.7605428499_eh72.jpg" alt="Nose Pin" loading="lazy">
+                </div>
+                <h3>Nose Pin</h3>
+                <p class="price">₹600</p>
+                <button class="buy-btn" onclick="buyProduct('Nose Pin')">BUY NOW</button>
+            </div>
+
+
+        </div>
+
+
+        <!-- BACK TO CATEGORIES -->
+
+        <a href="index.html#products" class="back-home">
+            ← BACK TO CATEGORIES
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 <span>Velora Jewellery</span> |
+            Made by Goldi (BCA) for HTML Project
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../static/category.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velora Jewellery | Rings Collection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        /* HEADER */
+
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+            background: radial-gradient(circle at center, #29200e 0%, #0b0b0b 70%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 7px;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+        }
+
+        header p {
+            margin-top: 5px;
+            color: #c9b477;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 18px 20px;
+            background: rgba(12, 12, 12, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        nav a {
+            color: #eeeeee;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* COLLECTION SECTION */
+
+        .collection {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 30px;
+        }
+
+        .collection-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .collection-header .small-title {
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .collection-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 4px;
+            color: #f3d889;
+            font-weight: 600;
+        }
+
+        .collection-header p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 2px;
+            background: #d4af37;
+            margin: 22px auto 0;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(145deg, #191919, #101010);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            border-radius: 12px;
+            padding: 15px 15px 25px;
+            transition: 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-9px);
+            border-color: #d4af37;
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 600;
+            margin-top: 20px;
+            color: #f4e5bd;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 19px;
+            font-weight: 600;
+            margin: 10px 0 18px;
+        }
+
+        /* BUY BUTTON */
+
+        .buy-btn {
+            display: inline-block;
+            width: 85%;
+            padding: 12px 20px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #d4af37, #f3df9b);
+            color: #111;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: transparent;
+            color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* BACK BUTTON */
+
+        .back-home {
+            display: table;
+            margin: 60px auto 10px;
+            padding: 13px 25px;
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 5px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: #050505;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+
+            nav {
+                gap: 18px;
+                padding: 15px 8px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .collection {
+                padding: 45px 18px;
+            }
+
+            .collection-header h2 {
+                font-size: 36px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .product-image {
+                height: 290px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Velora Jewellery</h1>
+        <p>New Style • New Design</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+
+    <!-- RINGS COLLECTION -->
+
+    <main class="collection">
+
+        <div class="collection-header">
+
+            <p class="small-title">Elegance • Beauty • Luxury</p>
+
+            <h2>RINGS COLLECTION</h2>
+
+            <p>
+                Discover timeless elegance with our beautiful
+                collection of rings.
+            </p>
+
+            <div class="gold-line"></div>
+
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+
+        <div class="product-grid">
+
+
+            <!-- RING 1 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://pebblely.com/_nuxt/ring-rock.02ed1821.jpg"
+                        alt="Golden Colour Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Golden Colour Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Golden Colour Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+            <!-- RING 2 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://kinclimg3.bluestone.com/f_webp%2Cc_scale%2Cw_1024%2Cb_rgb%3Af0f0f0/giproduct/BICN0963R48_YAA18XXXXXXXXXXXX_ABCD00-BP-PICS-00000-1024-77572.png"
+                        alt="Golden Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Golden Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Golden Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+            <!-- RING 3 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://assets.carat-api.im/moqoavjxc/01KS6Z6ESAK6GB4MXAG1CEZ4YB.png"
+                        alt="Golden Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Golden Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Golden Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+            <!-- RING 4 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://princessjewellery.cz/cdn/shop/files/bgolndbgolndbgol_1.webp?v=1774371907&width=500"
+                        alt="Beautiful Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Beautiful Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Beautiful Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+            <!-- RING 5 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://i5.walmartimages.com/asr/32ac24b4-6a4d-46e2-9fdf-5a8939c866af.ba76fa1fd78c709807cd4cd8fb190f1e.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768"
+                        alt="Silver Colour Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Silver Colour Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Silver Colour Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+            <!-- RING 6 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="https://img-s1.onedio.com/id-5b30fe677ec108c81c3289aa/rev-0/w-600/h-600/f-jpg/s-47e5b7a474b9587b027c15a4f3656f35e348db18.jpg"
+                        alt="Golden Ring"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Golden Ring</h3>
+
+                <p class="price">₹299</p>
+
+                <button class="buy-btn"
+                    onclick="buyProduct('Golden Ring')">
+                    BUY NOW
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BACK TO CATEGORIES -->
+
+        <a href="index.html#products" class="back-home">
+            ← BACK TO CATEGORIES
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 <span>Velora Jewellery</span> |
+            Made by Goldi (BCA) for HTML Project
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../static/category.js"></script>
+
+</body>
+</html>

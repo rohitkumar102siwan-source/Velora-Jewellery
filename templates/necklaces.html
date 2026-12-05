@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velora Jewellery | Necklaces Collection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #080808;
+            color: #fff;
+        }
+
+        /* HEADER */
+
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+            background: radial-gradient(circle at center, #29200e, #0b0b0b 70%);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 7px;
+            color: #d4af37;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(212,175,55,0.25);
+        }
+
+        header p {
+            margin-top: 5px;
+            color: #c9b477;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 18px 20px;
+            background: rgba(12,12,12,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212,175,55,0.18);
+        }
+
+        nav a {
+            color: #eee;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* COLLECTION */
+
+        .collection {
+            max-width: 1300px;
+            margin: auto;
+            padding: 65px 30px;
+        }
+
+        .collection-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .small-title {
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .collection-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            letter-spacing: 4px;
+            color: #f3d889;
+            font-weight: 600;
+        }
+
+        .collection-header p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 2px;
+            background: #d4af37;
+            margin: 22px auto 0;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(145deg, #191919, #101010);
+            border: 1px solid rgba(212,175,55,0.18);
+            border-radius: 12px;
+            padding: 12px 12px 22px;
+            transition: 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 12px 35px rgba(212,175,55,0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 17px;
+            color: #f4e5bd;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 19px;
+            font-weight: 600;
+            margin: 9px 0 16px;
+        }
+
+        /* BUY BUTTON */
+
+        .buy-btn {
+            width: 90%;
+            padding: 11px 15px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #d4af37, #f3df9b);
+            color: #111;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: transparent;
+            color: #d4af37;
+            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+        }
+
+        /* BACK BUTTON */
+
+        .back-home {
+            display: table;
+            margin: 60px auto 10px;
+            padding: 13px 25px;
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid rgba(212,175,55,0.5);
+            border-radius: 5px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: #050505;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            color: #888;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+
+            .collection-header h2 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            header h1 {
+                font-size: 35px;
+                letter-spacing: 4px;
+            }
+
+            nav {
+                gap: 17px;
+                padding: 15px 8px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .collection {
+                padding: 45px 14px;
+            }
+
+            .product-grid {
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 165px;
+            }
+
+            .product-card h3 {
+                font-size: 19px;
+            }
+
+            .buy-btn {
+                font-size: 10px;
+                padding: 10px 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Velora Jewellery</h1>
+        <p>New Style • New Design</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+
+    <!-- NECKLACES COLLECTION -->
+
+    <main class="collection">
+
+        <div class="collection-header">
+
+            <div class="small-title">
+                Elegance • Beauty • Luxury
+            </div>
+
+            <h2>NECKLACES COLLECTION</h2>
+
+            <p>
+                Discover timeless beauty with our exclusive
+                collection of necklaces.
+            </p>
+
+            <div class="gold-line"></div>
+
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+
+        <div class="product-grid" id="productGrid"></div>
+
+
+        <!-- BACK TO CATEGORIES -->
+
+        <a href="index.html#products" class="back-home">
+            ← BACK TO CATEGORIES
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 <span>Velora Jewellery</span> |
+            Made by Goldi (BCA) for HTML Project
+        </p>
+    </footer>
+
+
+    <!-- PRODUCT JAVASCRIPT -->
+
+    <script>
+
+        const necklaces = [
+
+            "https://www.haileysjewelryhouse.com/cdn/shop/files/img-2024-04-25_08-33-33.png?v=1748978430&width=2000",
+
+            "https://hanagold.vn/assets/img/products/img_banner_big_01.png",
+
+            "https://www.aliceglamshop.com/cdn/shop/files/Minimalistische-Halskette-edited_3.1.2png.png?v=1759669025&width=533",
+
+            "https://static.wixstatic.com/media/910975_3aed0fde46df4023bf67df545e877877~mv2.jpg/v1/fill/w_640%2Ch_500%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/910975_3aed0fde46df4023bf67df545e877877~mv2.jpg",
+
+            "https://stellaandhaas.com/cdn/shop/files/2FAC7767-1308-44B6-9095-54398D19BF28_2048x.jpg?v=1705651407",
+
+            "https://images.unsplash.com/photo-1717282924526-07a7373bb142?auto=format&fit=crop&w=1200&q=80",
+
+            "https://mangatraipearls.com/cdn/shop/files/Untitleddesign_48.png?v=1763719298&width=1445",
+
+            "https://mir-s3-cdn-cf.behance.net/project_modules/fs/3ed638152566053.6320805a33582.jpg",
+
+            "https://s.alicdn.com/%40sc04/kf/Af00d0036bd9e404bb92e8ad37b9fbfdc4/14K-White-Gold-Heart-Shape-Classic-Pendant-Necklaces-Wholesale-OEM-Manufacturer-Thailand.jpg",
+
+            "https://i.etsystatic.com/55563736/c/1024/1024/0/256/il/98f325/8179482626/il_800x800.8179482626_6lkw.jpg",
+
+            "https://spicejewels.co.za/cdn/shop/products/214832_RUBYMOTI.jpg?v=1695216345",
+
+            "https://i.pinimg.com/564x/c6/44/44/c64444d5581eebfbf9bdb0796d2994c1.jpg",
+
+            "https://i.pinimg.com/originals/24/32/4e/24324e25e0f30a93a8c917e2ca64fa7e.jpg",
+
+            "https://www.jared.com/productimages/processed/V-715431502_0_800.jpg?pristine=true",
+
+            "https://www.pavoi.com/cdn/shop/files/Main6mm-16inch.jpg?v=1777032278&width=1024",
+
+            "https://www.tophills.com.tr/cdn/shop/products/2-Karat-Pirlanta-Kolye-Tophills-567.jpg?v=1675552863&width=3000",
+
+            "https://img07.shop-pro.jp/PA01450/660/product/154396665_th.jpg?cmsp_timestamp=20230308181144",
+
+            "https://lynora.co.uk/cdn/shop/products/lynora-jewellery-necklace-18-adj-sterling-silver-clear-halo-necklace-sterling-silver-29223698661572.jpg?v=1628101312&width=2362",
+
+            "https://www.sorrelli.com/cdn/shop/files/NSP80ASSSH_991c93e0-605b-4cd4-9134-3e828f4e4612_600x.jpg?v=1777489653",
+
+            "https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwa5a3ecfe/images/hi-res/5138172FQABA00_2.jpg?sh=640&sw=640",
+
+            "https://shopmiraco.com/cdn/shop/files/100000407YG14NS_01_2377fa9f-636f-49ff-8254-6198c60206ec.jpg?v=1700178189&width=700",
+
+            "https://a.1stdibscdn.com/tiffany-co-sterling-silver-and-onyx-bead-necklace-for-sale/j_12343/j_179768121671399827753/j_17976812_1671399828823_bg_processed.jpg?auto=webp&disable=upscale&quality=60&width=960",
+
+            "https://mon-collier-perle.com/cdn/shop/files/Sfc4eef988646462f8a4d435ffb1275b1C.webp?v=1698320237&width=533",
+
+            "https://lindseyleighjewelry.com/cdn/shop/products/emerald-necklace-882941.jpg?v=1664396868",
+
+            "https://razagems.com/cdn/shop/files/1_11e2f44b-7dd8-4a41-92c3-b8cc45281561.png?v=1700559334",
+
+            "https://www.minous.in/cdn/shop/files/Radiant_Circle_Diamond_Look_Necklace.jpg?v=1775480066&width=1445",
+
+            "https://www.briju.pl/media/catalog/product/1/8/181965_203-1-333-000222-814.jpg",
+
+            "https://www.tanishq.co.in/dw/image/v2/BKCK_PRD/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwa5a3ecfe/images/hi-res/5138172FQABA00_2.jpg?sh=640&sw=640"
+
+        ];
+
+
+        const productGrid = document.getElementById("productGrid");
+
+
+        necklaces.forEach((image, index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "product-card";
+
+            const imageBox = document.createElement("div");
+            imageBox.className = "product-image";
+
+            const img = document.createElement("img");
+            img.src = image;
+            img.alt = "Necklace " + (index + 1);
+            img.loading = "lazy";
+
+            imageBox.appendChild(img);
+
+            const title = document.createElement("h3");
+            title.textContent = "Necklace";
+
+            const price = document.createElement("p");
+            price.className = "price";
+            price.textContent = "₹999";
+
+            const button = document.createElement("button");
+            button.className = "buy-btn";
+            button.textContent = "BUY NOW";
+
+            button.onclick = function () {
+                buyProduct("Necklace");
+            };
+
+            card.appendChild(imageBox);
+            card.appendChild(title);
+            card.appendChild(price);
+            card.appendChild(button);
+
+            productGrid.appendChild(card);
+
+        });
+
+    </script>
+
+
+    <!-- EXISTING BUY FUNCTION -->
+
+    <script src="../static/category.js"></script>
+
+</body>
+</html>

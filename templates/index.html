@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100e0a">
+    <title>Velora Jewellery | New Style • New Design</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #100e0a;
+            --panel: #211b11;
+            --gold: #d7b765;
+            --gold-light: #f3dfa0;
+            --cream: #f7f0df;
+            --muted: #b8ad96;
+            --line: rgba(215,183,101,.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(150,111,39,.10), transparent 28rem),
+                radial-gradient(circle at 90% 45%, rgba(150,111,39,.07), transparent 30rem),
+                var(--bg);
+            color: var(--cream);
+            font-family: 'DM Sans', Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            margin: 0;
+            font: 600 clamp(2rem, 4vw, 3.2rem)/1.15 'Playfair Display', Georgia, serif;
+            color: var(--cream);
+        }
+
+        .section-copy {
+            max-width: 620px;
+            margin: 14px auto 0;
+            color: var(--muted);
+        }
+
+        /* HEADER AND NAVIGATION */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13,12,9,.92);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-wrap {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: var(--gold-light);
+            font: bold 1.45rem 'Playfair Display', serif;
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            display: block;
+            color: var(--muted);
+            font: 500 9px 'DM Sans', sans-serif;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 8px 0;
+            color: #e8dfca;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            color: var(--gold-light);
+            background: transparent;
+            border-radius: 10px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 630px;
+            display: grid;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(9,8,6,.94), rgba(9,8,6,.76) 44%, rgba(9,8,6,.18)),
+                linear-gradient(0deg, rgba(9,8,6,.55), transparent 45%),
+                url("https://images.unsplash.com/photo-1726825990567-73f6d3597cdb?auto=format&fit=crop&w=2000&q=85") center/cover;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-content {
+            max-width: 690px;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            margin: 16px 0 18px;
+            color: var(--gold-light);
+            font: 600 clamp(3.3rem, 8vw, 6.8rem)/.98 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--cream);
+            font-size: .48em;
+            font-weight: 500;
+            letter-spacing: 8px;
+            margin-top: 18px;
+        }
+
+        .hero-copy {
+            max-width: 510px;
+            color: #e0d7c4;
+            font-size: 16px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 24px;
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            color: #171208;
+            background: linear-gradient(135deg, var(--gold-light), #b9913d);
+        }
+
+        .btn-outline {
+            color: var(--gold-light);
+            background: rgba(15,13,9,.35);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-outline:hover {
+            color: #171208;
+            background: var(--gold-light);
+        }
+
+        /* INTRO SECTION */
+
+        .intro {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .intro-inner {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        .intro-mark {
+            color: var(--gold);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        /* PRODUCTS SECTION */
+
+        .collections {
+            padding: 88px 0 100px;
+            background: linear-gradient(180deg, rgba(255,255,255,.018), transparent);
+            border-top: 1px solid rgba(215,183,101,.12);
+            border-bottom: 1px solid rgba(215,183,101,.12);
+        }
+
+        .section-top {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .category-slider {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-slider::before,
+        .category-slider::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            bottom: 0;
+            width: 70px;
+            pointer-events: none;
+        }
+
+        .category-slider::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--bg), transparent);
+        }
+
+        .category-slider::after {
+            right: 0;
+            background: linear-gradient(270deg, var(--bg), transparent);
+        }
+
+        .category-track {
+            display: flex;
+            width: max-content;
+            animation: slide 42s linear infinite;
+        }
+
+        .category-slider:hover .category-track {
+            animation-play-state: paused;
+        }
+
+        .category-group {
+            display: flex;
+            gap: 22px;
+            padding: 8px 11px 22px;
+        }
+
+        .category-card {
+            position: relative;
+            display: block;
+            width: 245px;
+            height: 340px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            text-decoration: none;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .65s ease;
+        }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 35%, rgba(8,7,5,.92));
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-card h3 {
+            position: absolute;
+            z-index: 1;
+            left: 22px;
+            bottom: 54px;
+            color: #fff4d8;
+            font: 600 1.65rem 'Playfair Display', serif;
+        }
+
+        .view-category {
+            position: absolute;
+            z-index: 1;
+            left: 22px;
+            bottom: 24px;
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .category-note {
+            margin: 22px 0 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(35px, 7vw, 90px);
+        }
+
+        .about-image {
+            min-height: 440px;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .value {
+            padding: 17px;
+            border-left: 2px solid var(--gold);
+            background: rgba(255,255,255,.025);
+        }
+
+        .value strong {
+            display: block;
+            color: var(--gold-light);
+            font: 600 1.05rem 'Playfair Display', serif;
+        }
+
+        .value span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            padding: 90px 0 100px;
+            background: linear-gradient(135deg, #1b160e, #100e0a 65%);
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 15px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px 16px;
+            color: var(--cream);
+            background: rgba(0,0,0,.28);
+            border: 1px solid rgba(215,183,101,.22);
+            border-radius: 4px;
+            outline: none;
+            font: 14px 'DM Sans', sans-serif;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(215,183,101,.09);
+        }
+
+        .contact-form textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #9f947e;
+        }
+
+        .contact-form button {
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--line);
+            background: #0b0a08;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            color: var(--gold-light);
+            font: 600 1.1rem 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        .site-footer p {
+            color: #928875;
+            font-size: 12px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 760px) {
+
+            .nav-wrap {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                padding: 18px 22px 24px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+                background: rgba(13,12,9,.98);
+                border-bottom: 1px solid var(--line);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 11px 4px;
+            }
+
+            .hero {
+                min-height: 570px;
+                background-position: 60% center;
+            }
+
+            .hero-content {
+                padding: 80px 0;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image,
+            .about-image img {
+                min-height: 320px;
+                height: 320px;
+            }
+
+            .contact-grid {
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .brand {
+                font-size: 1.15rem;
+            }
+
+            .hero {
+                min-height: 520px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 15vw, 4.3rem);
+            }
+
+            .hero-copy {
+                font-size: 14px;
+            }
+
+            .category-card {
+                width: 215px;
+                height: 300px;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="container nav-wrap">
+
+            <a class="brand" href="#home">
+                Velora Jewellery
+                <span>NEW STYLE • NEW DESIGN</span>
+            </a>
+
+            <button class="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="mainNav">
+                ☰ Menu
+            </button>
+
+            <nav class="nav-links" id="mainNav">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#products">Collections</a>
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        ✦ Elegance Redefined ✦
+                    </div>
+
+                    <h1>
+                       Velora
+                        <span>Jewellery</span>
+                    </h1>
+
+                    <p class="hero-copy">
+                        A little sparkle. A lasting impression.
+                        Explore jewellery styles that celebrate
+                        your individuality and make every moment special.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a class="btn btn-primary" href="#products">
+                            Explore Collections
+                        </a>
+
+                        <a class="btn btn-outline" href="#about">
+                            Our Story
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRO SECTION -->
+
+        <section class="intro">
+
+            <div class="container intro-inner">
+
+                <div class="intro-mark">✧</div>
+
+                <div class="eyebrow">
+                    The Velora Jewellery Experience
+                </div>
+
+                <h2 class="section-heading">
+                    Beauty in Every Detail
+                </h2>
+
+                <p>
+                    Discover designs that bring together timeless charm
+                    and modern style. From everyday favourites to
+                    statement pieces, find a look that feels uniquely yours.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS SECTION -->
+
+        <section class="collections" id="products">
+
+            <div class="container">
+
+                <div class="section-top">
+
+                    <div class="eyebrow">
+                        Find Your Favourite
+                    </div>
+
+                    <h2 class="section-heading">
+                        Explore Our Collections
+                    </h2>
+
+                    <p class="section-copy">
+                        Choose a category to explore the collection.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFINITE CATEGORY SLIDER -->
+
+            <div class="category-slider">
+
+                <div class="category-track">
+
+                    <!-- FIRST GROUP -->
+
+                    <div class="category-group">
+
+                        <a href="rings.html" class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1708222169002-165d3c4750ad?auto=format&fit=crop&w=800&q=80" alt="Rings">
+
+                            <h3>Rings</h3>
+
+                            <span class="view-category">
+                                View Collection →
+                            </span>
+
+                        </a>
+
+
+                        <a href="earrings.html" class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1671513579066-b53349c7dadb?auto=format&fit=crop&w=800&q=80" alt="Earrings">
+
+                            <h3>Earrings</h3>
+
+                            <span class="view-category">
+                                View Collection →
+                            </span>
+
+                        </a>
+
+
+                        <a href="nose-pins.html" class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1678182996627-3716c1e87a05?auto=format&fit=crop&w=800&q=80" alt="Nose Pins">
+
+                            <h3>Nose Pins</h3>
+
+                            <span class="view-category">
+                                View Collection →
+                            </span>
+
+                        </a>
+
+
+                        <a href="bracelets.html" class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1666037747129-96b1ea0b6812?auto=format&fit=crop&w=800&q=80" alt="Bracelets">
+
+                            <h3>Bracelets</h3>
+
+                            <span class="view-category">
+                                View Collection →
+                            </span>
+
+                        </a>
+
+
+                        <a href="necklaces.html" class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1726825990567-73f6d3597cdb?auto=format&fit=crop&w=800&q=80" alt="Necklaces">
+
+                            <h3>Necklaces</h3>
+
+                            <span class="view-category">
+                                View Collection →
+                            </span>
+
+                        </a>
+
+
+                        
+
+                    </div>
+
+
+                    <!-- SECOND GROUP FOR INFINITE SLIDER -->
+
+                    <div class="category-group" aria-hidden="true">
+
+                        <a href="rings.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1708222169002-165d3c4750ad?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Rings</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                        <a href="earrings.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1671513579066-b53349c7dadb?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Earrings</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                        <a href="nose-pins.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1678182996627-3716c1e87a05?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Nose Pins</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                        <a href="bracelets.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1666037747129-96b1ea0b6812?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Bracelets</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                        <a href="necklaces.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1726825990567-73f6d3597cdb?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Necklaces</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                        <a href="payal.html" class="category-card" tabindex="-1">
+                            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80" alt="">
+                            <h3>Payal</h3>
+                            <span class="view-category">View Collection →</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="category-note">
+                Hover over the collection to pause the slider •
+                Click a category to view its designs
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-image">
+
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85"
+                        alt="Beautiful jewellery">
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <div class="eyebrow">
+                        About Velora Jewellery
+                    </div>
+
+                    <h2 class="section-heading">
+                        Made to Make You Shine
+                    </h2>
+
+                    <p>
+                        Welcome to Velora Jewellery. We bring you stylish
+                        and beautiful jewellery designs for modern
+                        fashion lovers. Whether you prefer subtle
+                        elegance or a bold statement, discover pieces
+                        that complement your style.
+                    </p>
+
+                    <div class="values">
+
+                        <div class="value">
+                            <strong>Timeless Style</strong>
+                            <span>Designs for every occasion</span>
+                        </div>
+
+                        <div class="value">
+                            <strong>Modern Choices</strong>
+                            <span>Fresh looks, made for you</span>
+                        </div>
+
+                        <div class="value">
+                            <strong>Everyday Elegance</strong>
+                            <span>Details that stand out</span>
+                        </div>
+
+                        <div class="value">
+                            <strong>Your Expression</strong>
+                            <span>Jewellery that feels personal</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact" id="contact">
+
+            <div class="container contact-grid">
+
+                <div class="contact-info">
+
+                    <div class="eyebrow">
+                        We'd Love To Hear From You
+                    </div>
+
+                    <h2 class="section-heading">
+                        Let's Connect
+                    </h2>
+
+                    <p>
+                        Have a question about a design or want to know
+                        more about our collections? Send us a message.
+                    </p>
+
+                </div>
+
+
+                <form class="contact-form" id="contactForm">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email Address"
+                        required
+                    >
+
+                    <textarea
+                        id="message"
+                        placeholder="Write Your Message..."
+                        required
+                    ></textarea>
+
+                    <button class="btn btn-primary" type="submit">
+                        Send Message
+                    </button>
+
+                    <p class="form-note">
+                        Contact form demo. Connect a backend or email
+                        service to receive messages.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+                Velora Jewellery
+            </div>
+
+            <p>
+                © 2026 Velora Jewellery. All Rights Reserved.
+            </p>
+
+            <p>
+                New Style • New Design
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuButton = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector(".nav-links");
+
+        menuButton.addEventListener("click", () => {
+
+            const isOpen = navigation.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+
+            menuButton.textContent = isOpen ? "✕ Close" : "☰ Menu";
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        navigation.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navigation.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+                menuButton.textContent = "☰ Menu";
+
+            });
+
+        });
+
+
+        // CONTACT FORM DEMO
+
+        document.getElementById("contactForm").addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+
+            alert("Thank you, " + name + "! Your message form was submitted.");
+
+            event.target.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

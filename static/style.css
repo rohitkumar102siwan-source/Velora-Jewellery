@@ -1,0 +1,756 @@
+/* =========================================================
+   Velora Jewellery - HOMEPAGE STYLE
+   Original design preserved
+   Search bar removed
+   Category slider added
+   ========================================================= */
+
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: #f8f7f5;
+    color: #333;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ================= HEADER ================= */
+
+header {
+    background: #8cab3b;
+    padding: 50px 20px;
+
+    border-radius: 10px 10px 0 0;
+}
+
+
+header h1 {
+    color: #edecf0;
+    font-size: 50px;
+    margin: 0;
+}
+
+
+header p {
+    margin-top: 15px;
+    color: rgb(10, 12, 11);
+    font-size: 18px;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    background: #d0c6c6;
+    padding: 15px;
+    text-align: center;
+
+    border-top: 1px solid #434242;
+}
+
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+
+nav a:hover {
+    color: rgb(250, 250, 247);
+}
+
+
+/* =========================================================
+   SEARCH BAR
+   Removed intentionally
+   ========================================================= */
+
+
+/* ================= LOGO / BANNER ================= */
+
+.image-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+.image-container img {
+    width: 100%;
+    display: block;
+
+    /*
+       Keeps the original moving-image effect.
+    */
+
+    animation:
+        moveImage
+        8s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+
+@keyframes moveImage {
+
+    0% {
+        transform: translateX(-30px);
+    }
+
+    100% {
+        transform: translateX(30px);
+    }
+
+}
+
+
+/* ================= COMMON SECTIONS ================= */
+
+section {
+    padding: 40px 20px;
+}
+
+
+/* ================= HEADINGS ================= */
+
+h2 {
+    color: #3c3939;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
+#about {
+    background: #f5f0dc;
+    color: #333;
+
+    border-radius: 10px;
+
+    margin-top: 30px;
+
+    padding:
+        50px
+        20px;
+}
+
+
+#about h1 {
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+
+#about p {
+    max-width: 800px;
+    margin: auto;
+
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   PRODUCTS / CATEGORY SECTION
+   ========================================================= */
+
+#products {
+    background: #f8f7f5;
+
+    padding:
+        55px
+        0
+        50px;
+
+    overflow: hidden;
+}
+
+
+#products > h2 {
+    color: #3c3939;
+
+    font-size: 34px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   CATEGORY INTRO
+   ========================================================= */
+
+.category-subtitle {
+    color: #777;
+
+    font-size: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   INFINITE CATEGORY SLIDER
+   ========================================================= */
+
+.category-slider {
+    width: 100%;
+
+    overflow: hidden;
+
+    position: relative;
+
+    padding:
+        15px
+        0
+        25px;
+}
+
+
+/*
+   This track contains two copies
+   of the categories.
+*/
+
+.category-track {
+    display: flex;
+
+    width: max-content;
+
+    animation:
+        categoryScroll
+        30s
+        linear
+        infinite;
+}
+
+
+/*
+   Pause when user hovers.
+*/
+
+.category-slider:hover
+.category-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================================
+   CATEGORY GROUP
+   ========================================================= */
+
+.category-group {
+    display: flex;
+
+    gap: 25px;
+
+    padding-right: 25px;
+}
+
+
+/* =========================================================
+   CATEGORY CARD
+   ========================================================= */
+
+.category-card {
+
+    width: 250px;
+
+    flex: 0 0 250px;
+
+    background: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #333;
+
+    box-shadow:
+        0 0 10px rgba(
+            128,
+            128,
+            128,
+            0.65
+        );
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ================= CATEGORY HOVER ================= */
+
+.category-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            128,
+            128,
+            128,
+            0.75
+        );
+}
+
+
+/* =========================================================
+   CATEGORY IMAGE
+   ========================================================= */
+
+.category-card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 8px;
+
+    background: #eee;
+}
+
+
+/* =========================================================
+   CATEGORY NAME
+   ========================================================= */
+
+.category-card h3 {
+
+    color: #333;
+
+    font-size: 21px;
+
+    margin-top: 15px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   CATEGORY LINK TEXT
+   ========================================================= */
+
+.category-card .view-category {
+
+    display: inline-block;
+
+    color: #d4af37;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   INFINITE ANIMATION
+   ========================================================= */
+
+@keyframes categoryScroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================================================
+   SLIDER INFORMATION
+   ========================================================= */
+
+.category-note {
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+
+#contact {
+
+    padding:
+        50px
+        20px;
+}
+
+
+#contact h2 {
+
+    color: #3c3939;
+
+    margin-bottom: 20px;
+}
+
+
+/* ================= CONTACT FORM ================= */
+
+form {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    box-shadow:
+        0 0 10px
+        rgba(
+            128,
+            128,
+            128,
+            0.25
+        );
+}
+
+
+/* ================= INPUTS ================= */
+
+input,
+textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 10px 0;
+
+    border:
+        1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 15px;
+}
+
+
+/* ================= TEXTAREA ================= */
+
+textarea {
+
+    height: 120px;
+
+    resize: none;
+}
+
+
+/* ================= FORM BUTTON ================= */
+
+form button {
+
+    background: #d4af37;
+
+    color: white;
+
+    padding:
+        10px
+        25px;
+
+    border: none;
+
+    cursor: pointer;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+}
+
+
+form button:hover {
+
+    background: #b8941f;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+
+    background: #222;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 15px;
+
+    margin-top: 30px;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    header h1 {
+        font-size: 45px;
+    }
+
+
+    .category-card {
+
+        width: 230px;
+
+        flex-basis: 230px;
+    }
+
+
+    .category-card img {
+
+        height: 210px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+
+    header {
+
+        padding:
+            40px
+            15px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 40px;
+
+    }
+
+
+    header p {
+
+        font-size: 16px;
+
+    }
+
+
+    nav a {
+
+        display: inline-block;
+
+        margin: 8px;
+
+    }
+
+
+    .image-container img {
+
+        min-height: 250px;
+
+        object-fit: cover;
+
+    }
+
+
+    #about {
+
+        margin-top: 20px;
+
+        padding:
+            40px
+            15px;
+
+    }
+
+
+    #about h1 {
+
+        font-size: 30px;
+
+    }
+
+
+    #about p {
+
+        font-size: 16px;
+
+    }
+
+
+    #products {
+
+        padding:
+            45px
+            0
+            40px;
+
+    }
+
+
+    #products > h2 {
+
+        font-size: 29px;
+
+    }
+
+
+    .category-card {
+
+        width: 190px;
+
+        flex-basis: 190px;
+
+        padding: 10px;
+
+    }
+
+
+    .category-card img {
+
+        height: 180px;
+
+    }
+
+
+    .category-card h3 {
+
+        font-size: 18px;
+
+    }
+
+
+    #contact {
+
+        padding:
+            40px
+            10px;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    body {
+
+        padding: 5px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    nav a {
+
+        margin: 5px;
+
+        font-size: 13px;
+
+    }
+
+
+    .category-card {
+
+        width: 170px;
+
+        flex-basis: 170px;
+
+    }
+
+
+    .category-card img {
+
+        height: 160px;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .image-container img {
+
+        animation: none;
+
+    }
+
+
+    .category-track {
+
+        animation: none;
+
+    }
+
+}
